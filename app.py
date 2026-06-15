@@ -379,19 +379,33 @@ def logout():
 @role_required(1)
 def add_room():
 
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
     if request.method == 'POST':
         room_number = request.form['room_number']
         capacity = request.form['capacity']
 
-        conn = get_db_connection()
-        cursor = conn.cursor()
+        # 🔍 CHECK IF ROOM ALREADY EXISTS
+        cursor.execute("""
+            SELECT * FROM rooms WHERE room_number = %s
+        """, (room_number,))
 
+        existing_room = cursor.fetchone()
+
+        if existing_room:
+            flash("⚠️ Room already exists!")
+            return redirect('/add_room')
+
+        # ✅ INSERT NEW ROOM
+        cursor = conn.cursor()
         cursor.execute("""
             INSERT INTO rooms (room_number, capacity, current_occupancy)
             VALUES (%s, %s, 0)
         """, (room_number, capacity))
 
         conn.commit()
+        flash("✅ Room added successfully!")
 
         return redirect('/view_rooms')
 

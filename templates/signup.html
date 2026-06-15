@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 style="text-align:center;">📝 Create Account</h2>
+
+    <form method="POST">
+
+        <!-- USERNAME -->
+        <input type="text" name="username" placeholder="Enter Username" required>
+
+        <!-- PASSWORD -->
+        <input type="password" name="password" placeholder="Enter Password" required>
+
+        <!-- ROLE -->
+        <select name="role_id" id="role" required onchange="toggleCapacity()">
+            <option value="">Select Role</option>
+            <option value="3">Student</option>
+            <option value="2">Warden</option>
+        </select>
+
+        <!-- ROOM PREFERENCE (ONLY STUDENTS) -->
+        <select name="capacity" id="capacity">
+            <option value="">Room Preference</option>
+            <option value="1">Single Room</option>
+            <option value="2">Double Sharing</option>
+            <option value="3">Triple Sharing</option>
+        </select>
+
+        <!-- SUBMIT -->
+        <button class="btn">Signup</button>
+
+    </form>
+
+    <p style="margin-top:15px;">
+        Already have an account? <a href="/login">Login</a>
+    </p>
+
+</div>
+
+<!-- 🔥 SCRIPT: SHOW/HIDE ROOM OPTION -->
+<script>
+function toggleCapacity() {
+    const role = document.getElementById("role").value;
+    const capacity = document.getElementById("capacity");
+
+    if (role === "3") {
+        capacity.style.display = "block";
+    } else {
+        capacity.style.display = "none";
+        capacity.value = "";
+    }
+}
+
+// run on page load
+window.onload = toggleCapacity;
+</script>
+
+{% endblock %}

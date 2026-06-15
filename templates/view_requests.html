@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Complaints</h2><table border="1" style="width:100%; background:white;"><tr><th>ID</th>
+
+<th>Student</th>
+
+<th>Room</th>
+
+<th>Description</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>{% for r in requests %}
+
+<tr><td>{{ r.id }}</td>
+
+<td>{{ r.student }}</td>
+
+<td>{{ r.room }}</td>
+
+<td>{{ r.description }}</td>
+
+<td>{{ r.status }}</td>
+
+
+
+<td>
+
+
+
+    <!-- ✅ ONLY WARDEN CAN RESOLVE -->
+
+    {% if session['role_id'] == 2 %}
+
+
+
+        {% if r.status == 'pending' %}
+
+            <a class="btn" href="/update_request/{{ r.id }}">
+
+                Resolve
+
+            </a>
+
+        {% else %}
+
+            <button class="btn" style="background: grey;" disabled>
+
+                Resolved
+
+            </button>
+
+        {% endif %}
+
+
+
+    {% else %}
+
+        <span style="color:gray;">No Action</span>
+
+    {% endif %}
+
+
+
+</td>
+
+</tr>{% endfor %}
+
+</table>{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>👨‍💼 Admin Dashboard</h1>
+
+<!-- 📊 STATS SECTION -->
+<div class="dashboard">
+
+    <div class="card">
+        <h3>👨‍🎓 Students</h3>
+        <p style="font-size:24px; font-weight:bold;">
+            {{ total_students }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🏠 Rooms</h3>
+        <p style="font-size:24px; font-weight:bold;">
+            {{ total_rooms }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🟢 Available Rooms</h3>
+        <p style="font-size:24px; font-weight:bold;">
+            {{ available_rooms }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🛠 Total Complaints</h3>
+        <p style="font-size:24px; font-weight:bold;">
+            {{ total_requests }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>⏳ Pending Complaints</h3>
+        <p style="font-size:24px; font-weight:bold;">
+            {{ pending_requests }}
+        </p>
+    </div>
+
+</div>
+
+<br>
+
+<!-- ⚙️ ACTION SECTION -->
+<h2>⚙️ Quick Actions</h2>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Add Room</h3>
+        <a class="btn" href="/add_room">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>Add Student</h3>
+        <a class="btn" href="/add_student">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>View Rooms</h3>
+        <a class="btn" href="/view_rooms">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>View Complaints</h3>
+        <a class="btn" href="/view_requests">Open</a>
+    </div>
+
+</div>
+
+{% endblock %}

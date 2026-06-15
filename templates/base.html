@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 🔝 HEADER -->
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+
+        <h2>🏨 Hostel Management</h2>
+
+        {% if session.get('user_id') %}
+            <a class="btn" href="/logout">Logout</a>
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+    <!-- 🚨 NAVIGATION ONLY IF LOGGED IN -->
+    {% if session.get('user_id') and session.get('role_id') %}
+
+    <div style="margin-bottom:20px;">
+
+        {% set role = session.get('role_id') %}
+
+        <!-- 👨‍💼 ADMIN -->
+        {% if role == 1 %}
+            <a class="btn" href="/admin">Dashboard</a>
+            <a class="btn" href="/add_room">Add Room</a>
+            <a class="btn" href="/add_student">Add Student</a>
+            <a class="btn" href="/view_rooms">View Rooms</a>
+            <a class="btn" href="/view_requests">Complaints</a>
+        {% endif %}
+
+        <!-- 🧑‍🔧 WARDEN -->
+        {% if role == 2 %}
+            <a class="btn" href="/warden">Dashboard</a>
+            <a class="btn" href="/view_requests">Complaints</a>
+        {% endif %}
+
+        <!-- 👨‍🎓 STUDENT -->
+        {% if role == 3 %}
+            <a class="btn" href="/student">Dashboard</a>
+            <a class="btn" href="/add_request">Submit Complaint</a>
+            <a class="btn" href="/my_requests">My Complaints</a>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- 🔔 FLASH -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- 📦 PAGE CONTENT -->
+    {% block content %}{% endblock %}
+
+</div>
+
+</body>
+</html>

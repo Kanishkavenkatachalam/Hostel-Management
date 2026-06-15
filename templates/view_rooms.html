@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Rooms</h2>
+
+<div class="dashboard">
+{% for room in rooms %}
+    <div class="card">
+
+        <h3>Room {{ room.room_number }}</h3>
+
+        <p>
+            👥 {{ room.current_occupancy }} / {{ room.capacity }}
+        </p>
+
+        {% if room.current_occupancy < room.capacity %}
+            <span style="color:green; font-weight:bold;">Available</span>
+        {% else %}
+            <span style="color:red; font-weight:bold;">Full</span>
+        {% endif %}
+
+        <br><br>
+
+        <a class="btn" href="/room_members/{{ room.room_id }}">
+            View Members
+        </a>
+
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

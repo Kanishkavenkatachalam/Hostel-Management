@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>👨‍🎓 Add Student</h2>
+
+    <form method="POST">
+
+        <input type="text" name="username" placeholder="Student Name" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <!-- 🔽 ROOM DROPDOWN -->
+        <select name="room_id" required>
+    <option value="">Select Room</option>
+
+    {% for room in rooms %}
+        <option value="{{ room.room_id }}">
+    Room {{ room.room_number }} ({{ room.current_occupancy }}/{{ room.capacity }} filled)
+</option>
+    {% endfor %}
+
+</select>
+
+        <button class="btn">Add Student</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

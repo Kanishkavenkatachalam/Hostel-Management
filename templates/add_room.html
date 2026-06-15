@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>➕ Add Room</h2>
+
+    <form method="POST">
+        <input type="text" name="room_number" placeholder="Room Number" required>
+
+        <select name="capacity" required>
+            <option value="">Select Capacity</option>
+            <option value="1">Single</option>
+            <option value="2">Double</option>
+            <option value="3">Triple</option>
+        </select>
+
+        <button class="btn">Add Room</button>
+    </form>
+</div>
+
+{% endblock %}

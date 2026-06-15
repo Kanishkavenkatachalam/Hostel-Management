@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Student Dashboard</h1>
+
+<p><b>Name:</b> {{ student.username }}</p>
+
+<p><b>Room:</b>
+    {% if student.room_number %}
+        {{ student.room_number }}
+    {% else %}
+        Not Assigned
+    {% endif %}
+</p>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Submit Complaint</h3>
+        <a class="btn" href="/add_request">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>My Complaints</h3>
+        <a class="btn" href="/my_requests">View</a>
+    </div>
+
+</div>
+
+{% endblock %}

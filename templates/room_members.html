@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Room Members (Room ID: {{ room_id }})</h2>
+
+<table>
+
+<tr>
+    <th>User ID</th>
+    <th>Username</th>
+    <th>Role</th>
+</tr>
+
+{% for m in members %}
+<tr>
+    <td>{{ m.user_id }}</td>
+    <td>{{ m.username }}</td>
+    <td>
+        {% if m.role_id == 3 %}
+            Student
+        {% elif m.role_id == 2 %}
+            Warden
+        {% else %}
+            Admin
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a class="btn" href="/view_rooms">Back</a>
+
+{% endblock %}

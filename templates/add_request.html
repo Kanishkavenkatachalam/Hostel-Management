@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>🛠 Submit Complaint</h2>
+
+    <form method="POST">
+
+        <textarea name="description"
+                  placeholder="Describe your issue..."
+                  required></textarea>
+
+        <button class="btn">Submit Complaint</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

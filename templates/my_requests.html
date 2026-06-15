@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>My Complaints</h2>
+
+<table border="1" style="width:100%; background:white;">
+
+<tr>
+    <th>ID</th>
+    <th>Room</th>
+    <th>Description</th>
+    <th>Status</th>
+</tr>
+
+{% for r in requests %}
+<tr>
+    <td>{{ r.request_id }}</td>
+    <td>{{ r.room_id }}</td>
+    <td>{{ r.description }}</td>
+    <td>{{ r.status }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
